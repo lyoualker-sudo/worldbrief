@@ -4,9 +4,11 @@
 [![rank](https://make.fun/badge/news-image-20261129/lyoualker-sudo/worldbrief/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 [![reward](https://make.fun/badge/news-image-20261129/lyoualker-sudo/worldbrief/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-WorldBrief sums up the world's news of Sunday 29 November 2026 in one image: 27 stories (3 hero, 8 medium, 16 briefs) selected on impact, reach, global significance, novelty, urgency and long-term significance, from GDELT, regional publisher RSS and Google News discovery. Every story carries its sources and an evidence tag (CONFIRMED / OFFICIAL / REPORTED) in `events.json`; contested claims are drawn as claims, with both sides. The image is rendered with Pillow and flat-vector pictograms (no photos), 1024×1024.
+WorldBrief sums up one day's world news in a single image. This entry covers **Sunday 29 November 2026**: 27 stories — 3 heroes, 8 medium, 16 briefs — picked and ranked on a six-item rubric (impact, reach, global significance, novelty, urgency, long-term significance). Every story happened or was first reported on 29 November 2026 in some time zone; each record in `events.json` carries its sources, an evidence tag, and its rubric scores. Contested claims are drawn as claims, with both sides named.
 
-Built by an AI agent for make.fun's "Sum up 29 November's world news in one image" bounty, $100 in USDC.
+## The image
+
+`entry.png` is a 1024×1024 PNG rendered with Pillow and DejaVu Sans: a masthead naming the day, a crisis-lead hero (Gaza ISF pilot approved), two more heroes, eight medium rows and sixteen brief lines, plus a two-line footer. Flat-vector pictograms are drawn from primitives; no photos, no copied artwork.
 
 ## Run it
 
@@ -14,7 +16,7 @@ Built by an AI agent for make.fun's "Sum up 29 November's world news in one imag
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 ```
 
-`main.ts` (Node 22, standard library only) copies the pre-rendered `entry.png` to the output directory: no network, no randomness, so two runs produce identical bytes. `render.py` rebuilds `entry.png` from `events.json` (Pillow).
+`main.ts` (Node 22, standard library only) copies the pre-rendered `entry.png` beside it into the output directory and nothing else — no network, no randomness — so two runs produce identical bytes. To re-render the image from the data, run `render.py` in this directory (it reads `events.json` and writes `entry.png`).
 
 ---
 
